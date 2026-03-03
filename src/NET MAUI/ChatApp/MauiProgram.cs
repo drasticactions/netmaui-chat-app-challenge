@@ -7,6 +7,9 @@ public static class MauiProgram
 		var builder = MauiApp.CreateBuilder();
 		builder
 			.UseMauiApp<App>()
+#if !IOS && !MACCATALYST && !ANDROID && !WINDOWS
+            .UseAvaloniaApp()
+#endif
 			.ConfigureFonts(fonts =>
 			{
 				fonts.AddFont("Metropolis-Black.otf", "Metropolis Black");
